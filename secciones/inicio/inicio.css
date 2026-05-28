@@ -1,0 +1,122 @@
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: var(--negro);
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.48) 45%, rgba(0,0,0,0.22) 100%),
+    url('../../assets/img/inicio-ferreteria-jimmy.jpg') center 62% / cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 80px;
+  max-width: 680px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--rojo);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 68px;
+  line-height: .95;
+  color: var(--blanco);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 em {
+  color: var(--rojo);
+  font-style: normal;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+}
+
+.btn-primary {
+  background: var(--rojo);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: var(--rojo-claro); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.3);
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .2s, background .2s;
+  display: inline-block;
+}
+
+.btn-outline:hover { border-color: var(--rojo); background: rgba(204,0,0,0.1); }
+
+.hero-stats {
+  position: absolute;
+  right: 80px; bottom: 40px;
+  display: flex;
+  gap: 40px;
+  z-index: 2;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px;
+  color: var(--rojo);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}

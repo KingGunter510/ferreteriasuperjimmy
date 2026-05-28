@@ -1,0 +1,209 @@
+<!-- PANEL ADMIN -->
+<div id="admin-dashboard" style="display:none;">
+<div class="adm-top">
+  <h1><a href="inicio.php" class="adm-home-link" aria-label="Ir al inicio">SUPER <span>JIMMY</span> — ADMINISTRACIÓN</a></h1>
+  <div class="adm-top-actions">
+    <button class="adm-btn adm-btn-red" id="adm-btn-nuevo-producto" onclick="admNuevoProducto()">+ Nuevo Producto</button>
+    <button class="adm-btn adm-btn-red" id="adm-btn-nueva-vacante" onclick="admNuevaVacante()" style="display:none;">+ Nueva Vacante</button>
+    <button class="adm-btn adm-btn-outline" onclick="cerrarAdmin()">&#8592; Volver al catálogo</button>
+  </div>
+</div>
+
+<div class="adm-body">
+  <div class="adm-tabs" role="tablist" aria-label="Secciones de administración">
+    <button class="adm-tab active" id="tab-productos" onclick="admCambiarTab('productos')">Productos</button>
+    <button class="adm-tab" id="tab-vacantes" onclick="admCambiarTab('vacantes')">Vacantes</button>
+  </div>
+
+  <section class="adm-panel active" id="panel-productos">
+    <div class="adm-stats" id="adm-stats"></div>
+    <div class="adm-toolbar">
+      <input class="adm-search" id="adm-search" type="text" placeholder="Buscar por nombre, referencia, marca..." oninput="admFiltrar()">
+      <select class="adm-cat-sel" id="adm-cat-filter" onchange="admFiltrar()">
+        <option value="">Todas las categorías</option>
+        <option value="Pinturas">Pinturas</option>
+        <option value="Plomería">Plomería</option>
+        <option value="Electricidad">Electricidad</option>
+        <option value="Herramientas">Herramientas</option>
+        <option value="Construcción">Construcción</option>
+        <option value="Cerrajería">Cerrajería</option>
+        <option value="Automotriz">Automotriz</option>
+        <option value="Electrodomésticos">Electrodomésticos</option>
+        <option value="General">General</option>
+      </select>
+      <select class="adm-cat-sel" id="adm-oferta-filter" onchange="admFiltrar()">
+        <option value="">Todos</option>
+        <option value="oferta">Solo en oferta</option>
+        <option value="normal">Sin oferta</option>
+      </select>
+    </div>
+    <div class="adm-table-wrap scroll-x">
+      <table class="adm-table">
+        <thead><tr>
+          <th>#</th><th>Nombre</th><th>Ref.</th><th>Marca</th>
+          <th>Categoría</th><th>Precio</th><th>Oferta</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="adm-tbody"></tbody>
+      </table>
+      <div class="adm-pagination" id="adm-pagination"></div>
+    </div>
+  </section>
+
+  <section class="adm-panel" id="panel-vacantes">
+    <div class="adm-stats" id="adm-vac-stats"></div>
+    <p class="adm-help-text">Desde aquí puedes crear, consultar, editar y desactivar las vacantes que se muestran en la página Trabaja con Nosotros.</p>
+    <div class="adm-toolbar">
+      <input class="adm-search" id="adm-vac-search" type="text" placeholder="Buscar por puesto, tipo, modalidad o descripción..." oninput="admVacFiltrar()">
+      <select class="adm-cat-sel" id="adm-vac-estado-filter" onchange="admVacFiltrar()">
+        <option value="">Todas</option>
+        <option value="activa">Activas</option>
+        <option value="inactiva">Inactivas</option>
+      </select>
+      <select class="adm-cat-sel" id="adm-vac-tipo-filter" onchange="admVacFiltrar()">
+        <option value="">Todos los tipos</option>
+        <option value="Tiempo completo">Tiempo completo</option>
+        <option value="Medio tiempo">Medio tiempo</option>
+        <option value="Temporal">Temporal</option>
+      </select>
+    </div>
+    <div class="adm-table-wrap scroll-x">
+      <table class="adm-table">
+        <thead><tr>
+          <th>#</th><th>Puesto</th><th>Tipo</th><th>Modalidad</th><th>Estado</th><th>Descripción</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="adm-vac-tbody"></tbody>
+      </table>
+      <div class="adm-pagination" id="adm-vac-pagination"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal Crear/Editar Producto -->
+<div class="adm-modal-overlay" id="adm-modal-overlay">
+  <div class="adm-modal">
+    <button class="adm-modal-close-btn" onclick="cerrarModalAdm()">&#xD7;</button>
+    <h2 id="adm-modal-titulo">NUEVO <span>PRODUCTO</span></h2>
+    <div class="adm-form-grid">
+      <div class="adm-form-group adm-form-full">
+        <label>Nombre del producto *</label>
+        <input type="text" id="adm-inp-nombre" placeholder="Ej. TORNILLO HEXAGONAL 3/8">
+      </div>
+      <div class="adm-form-group">
+        <label>Referencia / Código</label>
+        <input type="text" id="adm-inp-ref" placeholder="Ej. TH-012">
+      </div>
+      <div class="adm-form-group">
+        <label>Marca</label>
+        <input type="text" id="adm-inp-marca" placeholder="Ej. Truper">
+      </div>
+      <div class="adm-form-group">
+        <label>Categoría *</label>
+        <select id="adm-inp-cat">
+          <option value="General">General</option>
+          <option value="Pinturas">Pinturas</option>
+          <option value="Plomería">Plomería</option>
+          <option value="Electricidad">Electricidad</option>
+          <option value="Herramientas">Herramientas</option>
+          <option value="Construcción">Construcción</option>
+          <option value="Cerrajería">Cerrajería</option>
+          <option value="Automotriz">Automotriz</option>
+          <option value="Electrodomésticos">Electrodomésticos</option>
+        </select>
+      </div>
+      <div class="adm-form-group">
+        <label>Precio regular (RD$) *</label>
+        <input type="number" id="adm-inp-precio" placeholder="0" min="0" step="0.01">
+      </div>
+      <div class="adm-form-group adm-form-full">
+        <label style="margin-bottom:8px;">Estado de oferta</label>
+        <label class="adm-oferta-toggle" for="adm-inp-oferta">
+          <input type="checkbox" id="adm-inp-oferta" onchange="toggleOfertaField()">
+          <span>Este producto está en OFERTA</span>
+        </label>
+      </div>
+      <div class="adm-form-group adm-form-full adm-oferta-price-row" id="adm-oferta-price-row">
+        <label>Precio de oferta (RD$)</label>
+        <input type="number" id="adm-inp-precio-oferta" placeholder="0" min="0" step="0.01">
+      </div>
+      <div class="adm-form-group adm-form-full">
+        <label>Imagen del producto (opcional)</label>
+        <div id="adm-img-preview-wrap" style="margin-bottom:8px;display:none;">
+          <img id="adm-img-preview" src="" alt="Vista previa" style="max-height:120px;border-radius:8px;border:2px solid #e0e0e0;object-fit:contain;background:#f9fafb;padding:4px;">
+          <button type="button" onclick="admQuitarImagen()" style="display:block;margin-top:6px;font-size:11px;font-weight:800;color:#dc2626;background:#fef2f2;border:1px solid #fca5a5;border-radius:5px;padding:3px 10px;cursor:pointer;">Quitar imagen</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;background:#f9fafb;border:2px dashed #e0e0e0;border-radius:8px;padding:14px 16px;cursor:pointer;transition:border-color .18s;" id="adm-img-label" for="adm-inp-imagen">
+          <span style="font-size:13px;font-weight:900;color:#777;letter-spacing:.5px;">IMG</span>
+          <span style="font-size:13px;font-weight:700;color:#666;" id="adm-img-label-txt">Haz clic para subir una imagen (JPG, PNG, WebP)</span>
+        </label>
+        <input type="file" id="adm-inp-imagen" accept="image/*" style="display:none;" onchange="admPreviewImagen(this)">
+      </div>
+      <div class="adm-form-group adm-form-full">
+        <label>Descripción (opcional)</label>
+        <textarea id="adm-inp-desc" placeholder="Descripción del producto..."></textarea>
+      </div>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-gray" onclick="cerrarModalAdm()">Cancelar</button>
+      <button class="adm-btn adm-btn-green" onclick="admGuardarProducto()">Guardar producto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Crear/Editar Vacante -->
+<div class="adm-modal-overlay" id="adm-vac-modal-overlay">
+  <div class="adm-modal">
+    <button class="adm-modal-close-btn" onclick="cerrarModalVacante()">&#xD7;</button>
+    <h2 id="adm-vac-modal-titulo">NUEVA <span>VACANTE</span></h2>
+    <div class="adm-form-grid">
+      <div class="adm-form-group adm-form-full">
+        <label>Título del puesto *</label>
+        <input type="text" id="adm-vac-titulo" placeholder="Ej. Área de Caja">
+      </div>
+      <div class="adm-form-group">
+        <label>Tipo de contrato</label>
+        <select id="adm-vac-tipo">
+          <option value="Tiempo completo">Tiempo completo</option>
+          <option value="Medio tiempo">Medio tiempo</option>
+          <option value="Temporal">Temporal</option>
+          <option value="Por contrato">Por contrato</option>
+        </select>
+      </div>
+      <div class="adm-form-group">
+        <label>Modalidad</label>
+        <select id="adm-vac-modalidad">
+          <option value="Presencial">Presencial</option>
+          <option value="Híbrido">Híbrido</option>
+          <option value="Remoto">Remoto</option>
+        </select>
+      </div>
+      <div class="adm-form-group adm-form-full">
+        <label>Descripción *</label>
+        <textarea id="adm-vac-descripcion" placeholder="Describe responsabilidades, requisitos y perfil buscado..."></textarea>
+      </div>
+      <div class="adm-form-group adm-form-full">
+        <label class="adm-checkline" for="adm-vac-activa">
+          <input type="checkbox" id="adm-vac-activa" checked>
+          <span>Vacante activa y visible en la página pública</span>
+        </label>
+      </div>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-gray" onclick="cerrarModalVacante()">Cancelar</button>
+      <button class="adm-btn adm-btn-green" onclick="admGuardarVacante()">Guardar vacante</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="adm-confirm-overlay" id="adm-confirm-overlay">
+  <div class="adm-confirm-box">
+    <h3 id="adm-confirm-title">Confirmar acción</h3>
+    <p id="adm-confirm-nombre">Este registro será eliminado.</p>
+    <div class="adm-confirm-actions">
+      <button class="adm-btn adm-btn-gray" onclick="cerrarConfirm()">Cancelar</button>
+      <button class="adm-btn adm-btn-red" id="adm-confirm-ok">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- fin #admin-dashboard -->

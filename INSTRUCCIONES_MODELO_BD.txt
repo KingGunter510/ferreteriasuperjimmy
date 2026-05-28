@@ -1,0 +1,18 @@
+CÓMO IMPORTAR LA BASE DE DATOS CON EL MODELO CORRECTO
+=====================================================
+
+1. Abrir XAMPP y encender Apache y MySQL.
+2. Entrar a phpMyAdmin:
+   http://127.0.0.1:8080/phpmyadmin/
+3. Crear o seleccionar la base de datos:
+   ferreteria_super_jimmy
+4. Importar este archivo:
+   database/ferreteria_super_jimmy.sql
+
+Ese archivo contiene:
+- Las entidades del modelo lógico/relacional del diagrama.
+- Las tablas funcionales de la página para que el frontend y el panel admin sigan trabajando.
+- La carga de productos y vacantes.
+
+Si solo necesitas mostrar el modelo del diagrama, importa o abre:
+   database/modelo_logico_relacional_ferreteria.sql

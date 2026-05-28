@@ -1,0 +1,192 @@
+/* ─── OFERTAS ────────────────────────────────────────────── */
+.ofertas-section {
+  background: var(--negro);
+  padding: 60px 40px;
+}
+
+.ofertas-section .section-header {
+  padding-top: 0;
+  margin-bottom: 20px;
+}
+
+.ofertas-section .section-header h2 { color: var(--blanco); }
+
+.ofertas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.oferta-card {
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  transition: border-color .2s, transform .2s;
+}
+
+.oferta-card:hover {
+  border-color: var(--rojo);
+  transform: translateY(-3px);
+}
+
+.oferta-img {
+  height: 160px;
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #f5f5f5;
+  position: relative;
+}
+.oferta-placeholder, .consejo-placeholder { font-weight: 900; letter-spacing: 1.5px; }
+
+.badge-oferta {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--rojo);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.oferta-body { padding: 16px; }
+
+.oferta-nombre {
+  font-size: 15px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.oferta-desc {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.oferta-precios {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.precio-nuevo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: var(--rojo);
+}
+
+.precio-viejo {
+  font-size: 13px;
+  color: #555;
+  text-decoration: line-through;
+}
+
+
+/* Carrusel tipo anuncio para ofertas */
+.ofertas-marquee {
+  overflow: hidden;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.ofertas-grid.ofertas-track {
+  display: flex;
+  grid-template-columns: none;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  gap: 20px;
+  animation: ofertas-anuncio 38s linear infinite;
+}
+
+.ofertas-grid.ofertas-track:hover { animation-play-state: paused; }
+
+.ofertas-track .oferta-card {
+  width: 360px;
+  min-width: 360px;
+}
+
+@keyframes ofertas-anuncio {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .ofertas-track .oferta-card { width: 285px; min-width: 285px; }
+}
+
+/* Flechas de avance rápido para ofertas */
+.ofertas-marquee {
+  scroll-behavior: smooth;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.ofertas-marquee::before,
+.ofertas-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 92px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ofertas-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--negro) 0%, rgba(163,163,164,0) 100%);
+}
+
+.ofertas-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--negro) 0%, rgba(163,163,164,0) 100%);
+}
+
+.ofertas-track .oferta-card { scroll-snap-align: center; }
+.ofertas-grid.ofertas-track { scroll-snap-type: x proximity; }
+
+@media (max-width: 700px) {
+  .ofertas-marquee::before,
+  .ofertas-marquee::after { width: 58px; }
+}
+
+
+/* Ajuste: las flechas se quedan fijas en las esquinas del carrusel */
+.ofertas-marquee {
+  overflow: visible;
+  width: 100%;
+}
+
+.ofertas-marquee .carousel-scroller {
+  overflow: hidden;
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+.ofertas-marquee .carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ofertas-marquee .carousel-arrow-left { left: 14px; }
+.ofertas-marquee .carousel-arrow-right { right: 14px; }
+
+@media (max-width: 700px) {
+  .ofertas-marquee .carousel-arrow-left { left: 8px; }
+  .ofertas-marquee .carousel-arrow-right { right: 8px; }
+}

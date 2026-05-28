@@ -1,0 +1,68 @@
+<!-- HERO -->
+<div class="productos-hero">
+  <h1>CATÁLOGO DE <em>PRODUCTOS</em></h1>
+  <p>Explora nuestro inventario completo por categoría</p>
+</div>
+
+<!-- BARRA DE BÚSQUEDA -->
+<div class="search-bar-wrap">
+  <div class="search-input-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="buscador" placeholder="Buscar por nombre o referencia…" oninput="onBuscar()" onkeydown="verificarAccesoAdmin(event)">
+  </div>
+  <span class="search-info" id="search-info"></span>
+</div>
+
+<!-- CONTENIDO -->
+<div class="productos-layout">
+  <!-- Sidebar categorías -->
+  <aside class="cat-sidebar">
+    <h4>Categorías</h4>
+    <ul id="cat-list"></ul>
+  </aside>
+
+  <!-- Grid + paginación -->
+  <section class="productos-content">
+    <div class="prod-topbar">
+      <div class="prod-topbar-left">
+        <h3 id="cat-titulo">Todos los Productos</h3>
+        <div class="prod-count" id="prod-count">Cargando…</div>
+      </div>
+      <div class="sort-wrap">
+        <label>Ordenar</label>
+        <select id="sort-sel" onchange="renderPage()">
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="menor">Menor precio</option>
+          <option value="mayor">Mayor precio</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="productos-grid" id="productos-grid">
+      <div class="spinner-wrap"><div class="spinner"></div><p>Cargando productos…</p></div>
+    </div>
+
+    <div class="paginacion" id="paginacion"></div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">SUPER <span style="color:var(--rojo)">JIMMY</span></span>
+      <p>Tu ferretería de confianza.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <a href="inicio">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="vacantes">Vacantes</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ferretería Super Jimmy. Todos los derechos reservados.</span>
+    <span>Diseño: Estudiantes Politecnico Madre Rafaela Ybarra</span>
+  </div>
+</footer>

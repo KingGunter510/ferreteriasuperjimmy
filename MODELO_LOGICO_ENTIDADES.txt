@@ -1,0 +1,43 @@
+MODELO LÓGICO Y RELACIONAL INTEGRADO - FERRETERÍA SUPER JIMMY
+=================================================================
+
+Archivos guía usados:
+- Logical111.pdf
+- Relational_juraoqueahorasifinal.pdf
+
+Entidades del modelo lógico incluidas:
+1. Direccion
+2. Servicio
+3. Calle
+4. Municipio
+5. Provincia
+6. Horario
+7. Oferta
+8. Producto
+9. Empresa
+10. Vacante
+11. producto_oferta
+12. Solicitud_empleo
+13. Tipo_contacto
+14. Contacto
+15. Categoria
+
+Archivos SQL:
+- database/ferreteria_super_jimmy.sql
+  Importa la base completa, incluyendo el modelo oficial y las tablas funcionales usadas por la página.
+
+- database/modelo_logico_relacional_ferreteria.sql
+  Contiene solo el modelo lógico/relacional del diagrama, por si el profesor quiere revisar únicamente las entidades.
+
+Nota técnica importante:
+La página web ya tenía tablas funcionales llamadas productos, vacantes y aplicaciones para que el panel admin
+pudiera agregar, editar y mostrar datos sin romperse. Esas tablas se conservaron como soporte práctico de la web.
+Además, se agregaron las entidades oficiales del modelo lógico/relacional para que aparezcan en phpMyAdmin y en el código.
+
+Relación práctica:
+- productos alimenta Producto, Categoria, Oferta y producto_oferta.
+- vacantes alimenta Vacante.
+- aplicaciones alimenta Solicitud_empleo y Contacto.
+- Empresa, Direccion, Provincia, Municipio, Calle, Horario y Servicio quedan creadas como parte formal del modelo.
+
+Esto permite que el proyecto funcione en XAMPP y, a la vez, que el diseño de base de datos coincida con los diagramas.

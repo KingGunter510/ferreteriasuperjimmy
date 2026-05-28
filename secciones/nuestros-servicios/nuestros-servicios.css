@@ -1,0 +1,83 @@
+/* ─── SERVICIOS ──────────────────────────────────────────── */
+.servicios-section {
+  padding: 60px 40px;
+  background: var(--blanco);
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.servicio-card {
+  border: 2px solid var(--gris-medio);
+  border-radius: 10px;
+  padding: 28px 24px;
+  transition: border-color .2s;
+}
+
+.servicio-card:hover { border-color: var(--rojo); }
+
+.servicio-icon {
+  width: 48px; height: 48px;
+  background: rgba(204,0,0,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--rojo);
+  margin-bottom: 14px;
+}
+
+.servicio-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--negro);
+}
+
+.servicio-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Tarjetas de servicios */
+.servicio-card { cursor:pointer; position:relative; }
+.servicio-card .ver-mas {
+  display:inline-block; margin-top:10px; font-size:12px;
+  color:var(--rojo); font-weight:800; text-transform:uppercase; letter-spacing:.5px;
+}
+
+/* Modal de servicios */
+.svc-modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.65);
+  z-index:300; display:none; align-items:center; justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.svc-modal-overlay.open { display:flex; }
+.svc-modal {
+  background:white; border-radius:14px; padding:40px;
+  width:100%; max-width:500px; margin:20px;
+  animation:slideUp .3s ease; position:relative;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+.svc-modal-close {
+  position:absolute; top:14px; right:18px;
+  background:none; border:none; font-size:24px; cursor:pointer; color:#aaa;
+  transition:color .2s;
+}
+.svc-modal-close:hover { color:var(--rojo); }
+.svc-modal-icon { font-size:16px; font-weight:900; color:var(--rojo); margin-bottom:14px; }
+.svc-modal h3 {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:1px;
+  margin-bottom:10px; color:#111;
+}
+.svc-modal p { font-size:14px; color:#555; line-height:1.8; margin-bottom:8px; }
+.svc-modal ul { list-style:none; margin-top:12px; }
+.svc-modal ul li { font-size:14px; color:#444; padding:6px 0;
+  border-bottom:1px solid #f0f0f0; display:flex; gap:8px; }
+.svc-modal ul li::before { content:'•'; color:var(--rojo); font-weight:800; }

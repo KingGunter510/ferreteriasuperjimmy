@@ -1,0 +1,16 @@
+<!-- ACCESO ADMIN OCULTO (esquina inferior izquierda, casi invisible) -->
+<button class="admin-trigger" onclick="document.getElementById('admin-login-overlay').classList.add('open')" title=""></button>
+
+<!-- MODAL LOGIN ADMIN -->
+<div class="admin-login-overlay" id="admin-login-overlay">
+  <div class="admin-login-box">
+    <div class="lock">ADMIN</div>
+    <h3>Acceso Administrativo</h3>
+    <p>Área restringida al personal autorizado</p>
+    <input type="password" id="admin-pwd" placeholder="Contraseña de administrador"
+      onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button onclick="loginAdmin()">Entrar al panel</button>
+    <div class="err" id="admin-err">Contraseña incorrecta</div>
+    <span class="cancel" onclick="document.getElementById('admin-login-overlay').classList.remove('open')">Cancelar</span>
+  </div>
+</div>

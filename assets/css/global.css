@@ -1,0 +1,93 @@
+/* ─── VARIABLES ──────────────────────────────────────────── */
+:root {
+  --rojo: #ea0404;
+  --rojo-oscuro: #ea0404;
+  --rojo-claro: #ea0404;
+  --blanco: #FFFFFF;
+  --gris-claro: #F5F5F5;
+  --gris-medio: #E0E0E0;
+  --gris-texto: #000000;
+  --negro: #a3a3a4;
+}
+categoriauwu{ color: #000000;
+
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--gris-texto);
+  background: var(--blanco);
+  overflow-x: hidden;
+}
+
+/* ─── SECCIÓN GENERAL ────────────────────────────────────── */
+.section-header {
+  text-align: center;
+  padding: 60px 40px 30px;
+}
+
+.section-header .tag {
+  display: inline-block;
+  color: var(--rojo);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--negro);
+  letter-spacing: 1px;
+}
+
+/* ─── WHATSAPP FLOTANTE ──────────────────────────────────── */
+.float-wa {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 999;
+  text-decoration: none;
+  transition: transform .2s;
+}
+
+.float-wa:hover { transform: scale(1.1); 
+}
+
+.float-wa svg {
+  width: 33px;
+  height: 33px;
+  display: block;
+  fill: #fff;
+}
+
+a.vacante-tag {
+  text-decoration: none;
+}
+
+/* Ajustes finales agregados */
+.logo{max-height:54px;object-fit:contain;background:transparent;}
+nav{gap:20px;}
+@media (max-width: 760px){
+  nav{height:auto;min-height:64px;padding:10px 18px;flex-wrap:wrap;justify-content:center;}
+  .logo{width:135px;}
+  .nav-links{gap:12px;flex-wrap:wrap;justify-content:center;}
+  .nav-links a{font-size:12px;}
+  .hero-content{padding:42px 24px;}
+  .hero h1{font-size:46px;}
+}
+
+.logo-home{cursor:pointer;}
+.logo-home img{display:block;}

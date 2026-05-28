@@ -1,0 +1,46 @@
+/* ─── CENTRO DE AYUDA (FAQs) ─────────────────────────────── */
+.ayuda-section {
+  padding: 60px 40px;
+  background: white;
+}
+
+.ayuda-section .section-header { padding-top: 0; }
+
+.faqs {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--gris-medio);
+  padding: 18px 0;
+}
+
+.faq-q {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--negro);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.faq-q span {
+  color: var(--rojo);
+  font-size: 20px;
+  transition: transform .25s;
+  display: inline-block;
+}
+
+.faq-a {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-top: 10px;
+  display: none;
+}
+
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-q span { transform: rotate(45deg); }

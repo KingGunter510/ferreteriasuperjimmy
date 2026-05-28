@@ -1,0 +1,37 @@
+/* ─── MISIÓN / VISIÓN / VALORES ──────────────────────────── */
+.mision-section {
+  background: var(--gris-claro);
+  padding: 60px 40px;
+}
+
+.mision-section .section-header { padding-top: 0; }
+
+.mision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.mision-card {
+  background: white;
+  border-radius: 10px;
+  padding: 32px 26px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border-top: 4px solid var(--rojo);
+}
+
+.mision-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--rojo);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.mision-card p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}

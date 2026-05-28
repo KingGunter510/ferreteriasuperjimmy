@@ -1,0 +1,34 @@
+CAMBIOS AGREGADOS
+
+1. Contraseñas de administración activas
+- jimmy2026
+- superjimmy2026
+- ferreteria2026
+
+Estas claves se validan en PHP con hashes BCRYPT dentro de index.php.
+
+2. Correo para aplicaciones de vacantes
+Las aplicaciones se guardan en la base de datos y también intentan enviarse al correo:
+contabilidadjimmy06@gmail.com
+
+Si deseas cambiar el correo en hosting, configura la variable de entorno VACANTES_EMAIL.
+
+IMPORTANTE PARA XAMPP LOCAL:
+La función mail() de PHP no envía correos desde XAMPP si no se configura SMTP/sendmail.
+En un hosting con correo PHP habilitado funcionará normalmente. Para pruebas locales, configura SMTP en php.ini/sendmail.ini o usa un servidor real.
+
+
+PRUEBA REAL DE CORREO CON GMAIL SMTP
+------------------------------------
+Para probar con el correo contabilidadjimmy06@gmail.com:
+
+1. Entra a tu cuenta de Google.
+2. Activa Verificación en 2 pasos.
+3. Crea una Contraseña de aplicación para correo.
+4. Abre el archivo config/correo.php.
+5. Sustituye PEGA_AQUI_LA_CONTRASENA_DE_APLICACION_DE_16_CARACTERES por la clave de 16 caracteres generada por Google, sin espacios.
+6. En XAMPP abre:
+   http://localhost/ferreteria_super_jimmy_3/probar_correo.php
+
+Si la prueba sale correcta, las aplicaciones de vacantes también deben llegar al correo configurado.
+La base de datos no envía correos. La base de datos solo guarda la aplicación; el envío lo hace PHP por SMTP.

@@ -1,0 +1,137 @@
+ESTRUCTURA ORGANIZADA — FERRETERÍA SUPER JIMMY
+
+ferreteria_super_jimmy_php_organizada/
+│
+├── index.php
+│   Controlador principal: rutas, API, productos, vacantes, admin y archivos subidos.
+│
+├── inicio.php
+│   Entrada directa a la página de inicio.
+│
+├── productos.php
+│   Entrada directa al catálogo de productos.
+│
+├── vacantes.php
+│   Entrada directa a la página de vacantes.
+│
+├── admin.php
+│   Entrada directa al panel administrativo.
+│
+├── .htaccess
+│   Reglas para rutas limpias y protección de archivos internos.
+│
+├── config/
+│   └── conexion.php
+│       Conexión MySQL para XAMPP/phpMyAdmin.
+│
+├── database/
+│   └── ferreteria_super_jimmy.sql
+│       Base de datos lista para importar en phpMyAdmin.
+│       Incluye productos, vacantes y estructura de tablas.
+│
+├── assets/
+│   ├── css/
+│   │   └── global.css
+│   ├── img/
+│   │   └── inicio-ferreteria-jimmy.jpg
+│   └── js/
+│       └── inicio.js
+│
+├── paginas/
+│   ├── inicio.php
+│   ├── productos.php
+│   ├── vacantes.php
+│   └── admin.php
+│
+├── secciones/
+│   ├── navbar/
+│   │   ├── navbar.php
+│   │   ├── navbar.html
+│   │   └── navbar.css
+│   │
+│   ├── inicio/
+│   │   ├── inicio.php
+│   │   ├── inicio.html
+│   │   └── inicio.css
+│   │
+│   ├── productos/
+│   │   ├── productos.php
+│   │   ├── productos.html
+│   │   ├── productos.css
+│   │   ├── catalogo-productos.php
+│   │   ├── catalogo-productos.html
+│   │   ├── productos-page.css
+│   │   └── productos-page.js
+│   │
+│   ├── ofertas/
+│   │   ├── ofertas.php
+│   │   ├── ofertas.html
+│   │   └── ofertas.css
+│   │
+│   ├── nuestros-servicios/
+│   │   ├── nuestros-servicios.php
+│   │   ├── nuestros-servicios.html
+│   │   ├── nuestros-servicios.css
+│   │   └── modal-servicios.html
+│   │
+│   ├── mision-vision-valores/
+│   │   ├── mision-vision-valores.php
+│   │   ├── mision-vision-valores.html
+│   │   └── mision-vision-valores.css
+│   │
+│   ├── consejos/
+│   │   ├── consejos.php
+│   │   ├── consejos.html
+│   │   ├── consejos.css
+│   │   └── modal-consejos.html
+│   │
+│   ├── vacantes/
+│   │   ├── vacantes.php
+│   │   ├── vacantes.html
+│   │   ├── vacantes.css
+│   │   ├── vacantes-page.php
+│   │   ├── vacantes-page.html
+│   │   ├── vacantes-page.css
+│   │   └── vacantes-page.js
+│   │
+│   ├── ayuda/
+│   │   ├── ayuda.php
+│   │   ├── ayuda.html
+│   │   └── ayuda.css
+│   │
+│   ├── contactos/
+│   │   ├── contactos.php
+│   │   ├── contactos.html
+│   │   ├── contactos.css
+│   │   └── whatsapp.html
+│   │
+│   ├── admin/
+│   │   ├── admin.php
+│   │   ├── admin.html
+│   │   ├── admin.css
+│   │   ├── login-admin.php
+│   │   ├── login-admin.html
+│   │   └── login-admin.css
+│   │
+│   └── footer/
+│       ├── footer.php
+│       ├── footer.html
+│       └── footer.css
+│
+├── subir_archivos/
+│   ├── cv/
+│   │   Aquí se guardan los CV enviados desde vacantes.
+│   └── productos/
+│       Aquí se guardan las imágenes subidas desde el admin.
+│
+└── logo-jimmy.png
+    Logo usado en el navbar.
+
+ARCHIVOS ELIMINADOS POR NO SER NECESARIOS PARA XAMPP
+- Carpeta de respaldos antiguos.
+- Base local anterior.
+- Configuración de servidor no usada en XAMPP.
+- Imagen duplicada que no estaba enlazada en la página.
+
+IMPORTANTE
+La página queda organizada por secciones. Cada sección conserva su archivo PHP, HTML y CSS para que sea fácil ubicar, editar o corregir cualquier parte del proyecto.
